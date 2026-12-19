@@ -36,7 +36,7 @@ npm test
 - **`app.css`** — all styling, tokens and responsive rules
 - **`engine/`** — vendored Fantasy Realms scoring engine (`deck.js`, `discard.js`, `hand.js`); keep engine files byte-identical. Apply behavior at the app layer.
 - **`vercel.json`** — response security headers
-- **`tests/`** — jsdom UI/state/URL tests + randomized engine-oracle differential test
+- **`tests/`** — jsdom UI/state/URL edge-case tests + engine-oracle differential edge cases
 
 ## State & URL Rules
 
@@ -86,6 +86,6 @@ npm test
 ## Tests
 
 - `tests/helpers.js` loads `index.html` with jsdom, including shadow-root dialogs and async optimizer waits. Prefer real DOM interactions.
-- `test-reference.js` loads the engine in a separate VM context and compares randomized app scores to the engine oracle.
+- `test-reference.js` loads the engine in a separate VM context and compares a fixed set of edge-case app scores to the engine oracle.
 - UI text/behavior assertions may intentionally encode current wording (e.g. modal descriptions, toast lines); update affected tests when changing behavior.
 - Known test runtime is dominated by beam optimizer cases.
