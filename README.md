@@ -1,6 +1,6 @@
 # Fantasy
 
-Score Fantasy Realms hands without physical cards.
+Score Fantasy Realms hands easily and quickly.
 
 ## Built With
 
