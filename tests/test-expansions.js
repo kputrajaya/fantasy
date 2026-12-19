@@ -343,19 +343,18 @@ const { loadAppFromFile, waitForOptimization, submitCodes, confirmReset } = requ
   clickMain('FR06');
   clickMain('FR03');
   setExpansion('suits');
-  assert.equal(count(), '2 / 8', 'mode change trims Land Bell Tower and keeps valid cards');
+  assert.equal(count(), '3 / 8', 'mode change migrates both Bell Tower replacements and keeps valid cards');
   assert.deepEqual(
     [...document.querySelectorAll('#categories .pill.is-selected')].map((pill) => pill.dataset.cardId).sort(),
-    ['CH17', 'FR01'],
-    'Fountain migrates to active Suits version'
+    ['CH16', 'CH17', 'FR01'],
+    'Land and Fountain migrate to active Suits versions'
   );
   clickMain('CH02');
-  clickMain('CH16');
   setExpansion('core');
   assert.deepEqual(
     [...document.querySelectorAll('#categories .pill.is-selected')].map((pill) => pill.dataset.cardId).sort(),
-    ['FR01', 'FR06'],
-    'returning to Base migrates Fountain back and trims Suit-only cards'
+    ['FR01', 'FR03', 'FR06'],
+    'returning to Base migrates Bell Tower and Fountain back and trims Suit-only cards'
   );
   setExpansion('items');
   await resetKeepingMode();
