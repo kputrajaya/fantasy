@@ -131,11 +131,11 @@ function startServer() {
   assert.equal(codesParams.get('p'), '2', 'default player count encoded');
   assert.deepEqual(
     codesParams.get('c').split(',').map(Number).sort((a, b) => a - b),
-    [6, 57],
-    'only selectable codes in URL as physical numbers'
+    [3, 6],
+    'Suits replacements use their base physical numbers in the URL'
   );
   assert.equal(codesParams.get('i'), null, 'no items encoded in Suits mode');
-  assert.equal(codesParams.get('c').split(',').includes('3'), false, 'replaced Land Bell Tower stays out of URL');
+  assert.equal(codesParams.get('c').split(',').includes('3'), true, 'base Bell Tower maps to CH16 and stays in URL');
 
   // Beam lookahead sees Island clearing Great Flood penalty before final Island step.
   const greatFloodDom = await loadAppFromUrl(`${base}?m=a&c=8,9,16,17,51,53,54,55,62&i=85`);

@@ -45,6 +45,7 @@ var playerCount = 2;
     'CH24', 'CH37', 'CH39', 'CH36', 'CH47',
   ];
   const ACTIVE_REPLACEMENTS = {
+    FR03: 'CH16',
     FR06: 'CH17',
     FR08: 'CH18',
     FR25: 'CH19',
