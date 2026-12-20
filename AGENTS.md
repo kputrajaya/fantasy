@@ -4,7 +4,7 @@ Guidance for agents working in this repository.
 
 ## Project Overview
 
-Fantasy Realms hand scorer for the base game and Cursed Hoard expansions. Static web app, no build step, hosted on Vercel at `https://bg.kvn.pt/fantasy/`.
+Fantasy Realms hand scorer for the base game and Cursed Hoard expansions. Static web app, no build step, hosted on Vercel at `https://fantasy.kvn.pt/`.
 
 Pushes to `main` in `kputrajaya/fantasy` deploy through Vercel. After changing CSS/JS assets in `index.html`, bump the `?v=N` query string on all asset references to bust caches.
 
