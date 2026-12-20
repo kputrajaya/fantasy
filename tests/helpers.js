@@ -82,12 +82,6 @@ async function confirmReset(dom) {
   await Promise.resolve();
 }
 
-async function cancelReset(dom) {
-  const root = await openResetDialog(dom);
-  root.getElementById('cancel').click();
-  await Promise.resolve();
-}
-
 module.exports = {
   APP_ROOT,
   INDEX_FILE,
@@ -101,5 +95,4 @@ module.exports = {
   cancelCodes,
   openResetDialog,
   confirmReset,
-  cancelReset,
 };
