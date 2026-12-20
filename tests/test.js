@@ -42,13 +42,19 @@ const {
   assert.equal(score(), '0');
   assert.equal(count(), '0 / 7');
 
-  // Action controls stay hidden until the hand is full, then auto-optimize.
+  // Action controls and per-card points stay hidden until the hand is full.
   pick('FR21', 'FR31', 'FR32', 'FR22', 'FR25', 'FR53');
   assert.equal(document.querySelector('[data-doppel-card="FR53"]'), null);
+  assert.equal(document.querySelectorAll('#categories .pill-points').length, 0);
   pick('FR36');
   assert.equal(score(), '…');
   await waitForOptimization(dom);
   assert.equal(count(), '7 / 7');
+  assert.equal(document.querySelectorAll('#categories .pill.is-selected .pill-points').length, 7);
+  assert.notEqual(
+    document.querySelector('#categories .pill.is-selected .pill-points').textContent,
+    '…'
+  );
   const doppel = document.querySelector('[data-doppel-card="FR53"]');
   assert.equal(doppel.disabled, false);
   assert.notEqual(doppel.value, '', 'auto target selected');

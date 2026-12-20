@@ -72,10 +72,10 @@ npm test
 
 - Shared width caps: page/topbar 960px; card tooltip 480px; toast 320px; Settings/Add/Reset modals 320px.
 - Topbar buttons are icon-only circles (`2.1rem`), keep `aria-label` + `title`.
-- Action dropdown chips hidden until hand is full; disabled while optimizing.
+- Action dropdown chips and selected pill point badges hidden until hand is full; dropdowns disabled while optimizing. While optimizing, points show `…`; `X / 7` never shows ellipsis (initial hidden empty span avoids 0 flash).
 - Clicking action/settings label text must not open dropdowns (do not use wrapping `<label for>`).
 - Focus states use border-color change, not outer outline.
-- Score total + selected pill point badges show `…` while optimizing; `X / 7` never shows ellipsis (initial hidden empty span avoids 0 flash).
+- Score total shows `…` while optimizing.
 - Toast: max 3 lines (`Options optimized.`, optional beam note, optional discard-empty note), 4s duration, 200ms fade, no player-count reminder. Background `var(--panel)`, shared `--modal-border` / `--modal-shadow`, fixed radius `1.05rem`.
 - Modals share `--modal-border` + `--modal-shadow`. Shared modal manager handles focus trap, inert background, scroll lock, focus restore, Escape/backdrop.
 - Mode/player count rows use `<div>` + label `<span>`; selects have `aria-label`.

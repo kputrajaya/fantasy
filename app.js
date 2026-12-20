@@ -1585,7 +1585,7 @@ var playerCount = 2;
     const button = pillMarkup(card, {
       isSelected,
       canAdd,
-      points: isSelected ? (loading ? '…' : selectedCard.points()) : undefined,
+      points: isSelected && showActions ? (loading ? '…' : selectedCard.points()) : undefined,
     });
     const action = isSelected ? actionMarkup(selectedCard, card, handCards, locked, showActions) : '';
 
@@ -2087,11 +2087,19 @@ var playerCount = 2;
     ].join('|');
   }
 
-  function refreshSelectedPoints(selected, loading = false) {
+  function refreshSelectedPoints(selected, showPoints, loading = false) {
     for (const card of selected) {
       const container = card.cursedItem ? els.cursedCategories : els.categories;
       const pill = container.querySelector(`[data-card-id="${card.id}"]`);
       if (!pill) {
+        continue;
+      }
+      if (!showPoints) {
+        const hiddenBadge = pill.querySelector('.pill-points');
+        if (hiddenBadge) {
+          hiddenBadge.remove();
+        }
+        pill.setAttribute('aria-label', `Remove ${card.name}`);
         continue;
       }
       const points = loading ? '…' : card.points();
@@ -2173,7 +2181,7 @@ var playerCount = 2;
       renderCursedItems(selected, handCards, inputsLocked, isFull, optimizing);
       renderDiscard();
     } else {
-      refreshSelectedPoints(selected, optimizing);
+      refreshSelectedPoints(selected, isFull, optimizing);
       refreshActionControls(selected, handCards, inputsLocked, isFull);
     }
 
